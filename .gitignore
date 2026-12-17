@@ -1,6 +1,15 @@
-node_modules
+﻿node_modules
+.next
+out
+.env
+.env.local
+.env*.local
 
+# build artifacts
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# local tool files
 opencode.jsonc
 *.jsonc
-
-.next
+.DS_Store

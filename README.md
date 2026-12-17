@@ -1,83 +1,119 @@
-# ??? Furniro - Premium E-Commerce Application
+ï»¿# Furniro - E-Commerce Furniture Storefront
 
-<p align="center">
-  <a href="https://furniro-e-commerce-project.vercel.app">
-    <img src="https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
-  </a>
-  <img src="https://img.shields.io/badge/Next.js%2015-App%20Router-black?style=for-the-badge&logo=nextdotjs" alt="Next.js 15" />
-  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
-</p>
+[![CI](https://github.com/Sohail-AI-Architect/Furniro-e-commerce-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/Furniro-e-commerce-project/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://furniro-e-commerce-project.vercel.app)
+[![Next.js 15](https://img.shields.io/badge/Next.js%2015-App%20Router-black?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
-<p align="center">
-  <b>?? Live Application:</b> <a href="https://furniro-e-commerce-project.vercel.app">https://furniro-e-commerce-project.vercel.app</a>
-</p>
+**Furniro** is a modern, responsive e-commerce furniture storefront built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. It delivers a polished shopping experience with product browsing, cart, wishlist, comparison, checkout, blog pages, and a local-device demo auth flow.
 
----
+**Live demo:** https://furniro-e-commerce-project.vercel.app
 
-## ?? Overview
+## Screenshots
 
-A modern, pixel-perfect, fully functional e-commerce storefront built from Figma design specifications. **Furniro** delivers a polished shopping experience for furniture and home décor across mobile, tablet, and desktop, featuring interactive product variants, persistent cart & wishlist, product comparison, dynamic blog search, and a complete checkout flow.
+| Home | Shop | Product |
+|---|---|---|
+| ![Home page](docs/screenshots/home.png) | ![Shop page](docs/screenshots/shop.png) | ![Product page](docs/screenshots/product.png) |
 
----
+| Cart | Checkout | Blog |
+|---|---|---|
+| ![Cart page](docs/screenshots/cart.png) | ![Checkout page](docs/screenshots/checkout.png) | ![Blog page](docs/screenshots/blog.png) |
 
-## ??? Tech Stack
+| Contact | Comparison | Wishlist |
+|---|---|---|
+| ![Contact page](docs/screenshots/contact.png) | ![Comparison page](docs/screenshots/comparison.png) | ![Wishlist page](docs/screenshots/wishlist.png) |
 
-| Layer | Technology |
-| --- | --- |
-| **Framework** | Next.js 15.5 (App Router) |
-| **Language** | TypeScript 5.9 |
-| **UI Library** | React 19 |
-| **Styling** | Tailwind CSS 3.4 |
-| **State Management** | React Context (\CartProvider\, \WishlistProvider\, \ComparisonProvider\) |
-| **Persistence** | Browser \localStorage\ |
-| **Icons & UI** | Custom lightweight SVG icon components |
-| **Data Source** | Static product catalog in \lib/products.ts\ |
+## Key Features
 
----
+- **Storefront experience:** hero, category browsing, featured products, room inspiration, and gallery sections.
+- **Catalog & product detail:** shop listing with filters/sorting/pagination UI, and dynamic product pages with gallery/variant actions.
+- **Cart & checkout:** cart page + cart sidebar drawer, quantity updates, order summary, and checkout form flow.
+- **Wishlist & comparison:** save products to wishlist and compare products side-by-side.
+- **Content pages:** blog listing/detail, contact form/details, about page, and search.
+- **Demo auth (local device):** Sign Up, Sign In, and Sign Out flow in the account menu (stored locally in the browser; no real backend/auth provider).
+- **Responsive UI:** mobile, tablet, and desktop layouts with reusable components.
 
-## ?? Key Features
+## Demo Auth Flow (Honest Local Demo)
 
-- ?? **100% Responsive Design:** Verified across \320px\ to \1440px+\ screen widths.
-- ?? **Interactive Cart Drawer:** Slide-in cart sidebar with live totals, item deletion, and LocalStorage sync.
-- ?? **Product Comparison Engine:** Side-by-side spec comparison table with direct add-to-cart actions.
-- ?? **Wishlist System:** Persistent saved items with live count badges in the header.
-- ?? **Dynamic Catalog & Search:** Instant product filtering, category chips, and search overlay.
-- ?? **Blog & Article Search:** 24 articles with real-time query parameter filtering (\?q=\).
-- ?? **Checkout & Order Processing:** Complete form validation, order summary, and post-checkout state reset.
+The account menu supports a real UI flow for demo purposes:
+- **Sign Up** with name, email, and password
+- **Sign In** with email and password
+- **Sign Out** (clears the local demo session)
 
----
+> Note: This is a **local-device demo auth** implementation (browser `localStorage`) for portfolio/demo use. It does **not** use a backend, database, or production authentication provider.
 
-## ??? Page Routes
+## Routes (14)
 
-- \/\ — Homepage (Hero, Categories, Featured Grid, Room Inspiration, Gallery)
-- \/shop\ — Product Catalog (Filters, Grid/List view, Pagination, Sorting)
-- \/product/[slug]\ — Dynamic Product Detail (Variants, Swatches, Image Zoom, Sharing)
-- \/cart\ — Cart Management Page
-- \/checkout\ — Checkout & Order Confirmation
-- \/product-comparison\ — Product Comparison Matrix
-- \/blog\ — Blog Listings with Search
-- \/wishlist\ — Saved Wishlist Items
-- \/contact\ — Contact Form & Store Details
+| Route | Description |
+|---|---|
+| `/` | Home |
+| `/about` | About Furniro |
+| `/blog` | Blog listing |
+| `/blog/[id]` | Blog post detail (dynamic) |
+| `/cart` | Cart page |
+| `/cart-sidebar` | Cart sidebar page |
+| `/checkout` | Checkout |
+| `/comparison` | Comparison page |
+| `/contact` | Contact |
+| `/product/[slug]` | Product detail (dynamic) |
+| `/product-comparison` | Product comparison matrix |
+| `/search` | Search |
+| `/shop` | Shop/catalog |
+| `/wishlist` | Wishlist |
 
----
+## Tech Stack
 
-## ?? Getting Started
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **State:** React Context (cart, wishlist, comparison) + localStorage persistence
+- **Data:** Static local product/blog data (`lib/`)
+- **Deployment:** Vercel
 
-\\\ash
-# 1. Clone repo
+## Local Setup
+
+```bash
 git clone https://github.com/Sohail-AI-Architect/Furniro-e-commerce-project.git
-
-# 2. Install dependencies
+cd Furniro-e-commerce-project
 npm install
-
-# 3. Run development server
 npm run dev
-\\\
+```
 
----
+Open http://localhost:3000.
 
-## ?? License
+### Environment Variables
 
-This project is licensed under the MIT License.
+No secrets are required for this static demo. See `.env.example` for an optional public site URL placeholder.
+
+## Verified Checks
+
+Local verification (run before push):
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Manual browser E2E (local demo auth):
+- Sign Up -> Signed-in account menu (name/email visible, cart/wishlist counts)
+- Cart & wishlist actions usable while signed in
+- Sign Out -> returns to Sign In / Sign Up state
+
+CI runs the same lint/typecheck/build checks on Node 22 (`.github/workflows/ci.yml`).
+
+## Project Structure
+
+```text
+app/                 # App Router pages/routes
+components/          # UI components (header, cart, auth menu, product cards, etc.)
+lib/                 # Static product/blog data
+public/              # Images and static assets
+docs/screenshots/    # README screenshots
+```
+
+## License
+
+MIT - see [LICENSE](./LICENSE).

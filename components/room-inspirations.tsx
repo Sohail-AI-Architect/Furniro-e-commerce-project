@@ -45,7 +45,7 @@ export function RoomInspirations() {
               />
               <div className="absolute bottom-4 left-4 bg-white/90 p-4 pr-6 backdrop-blur-sm sm:bottom-6 sm:left-6 sm:p-6 sm:pr-8">
                 <p className="text-sm font-medium text-muted-dark sm:text-base">
-                  {current.id} �?" {current.label}
+                  {current.id} — {current.label}
                 </p>
                 <p className="mt-1 text-[22px] font-semibold text-ink sm:mt-2 sm:text-[28px]">
                   {current.title}
