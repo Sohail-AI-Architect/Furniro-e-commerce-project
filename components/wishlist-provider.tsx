@@ -24,6 +24,7 @@ type WishlistContextValue = {
 const WishlistContext = createContext<WishlistContextValue | null>(null);
 const STORAGE_KEY = "funiro-wishlist";
 
+/** Provides wishlist state/actions (persisted locally) for product cards and wishlist page. */
 export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const [slugs, setSlugs] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
@@ -111,3 +112,4 @@ export function useWishlist() {
   if (!ctx) throw new Error("useWishlist must be used inside WishlistProvider");
   return ctx;
 }
+

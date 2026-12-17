@@ -1,60 +1,57 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #3A3A3A;
   }
-
-  body {
-    @apply bg-white font-sans text-ink antialiased;
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141311;
+    --fg: #ece7df;
   }
-
-  ::selection {
-    @apply bg-gold/20;
-  }
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans antialiased; background: var(--bg); color: var(--fg); transition: background-color 220ms ease, color 220ms ease; }
+  ::selection { @apply bg-gold/20; }
 }
+
+/* Dark-theme overrides for the existing light-first utility classes. */
+html[data-theme="dark"] .bg-white { background-color: #1b1917 !important; }
+html[data-theme="dark"] .bg-white\/95 { background-color: rgba(27,25,23,0.95) !important; }
+html[data-theme="dark"] .bg-mist { background-color: #1f1d1a !important; }
+html[data-theme="dark"] .bg-cream { background-color: #2a241c !important; }
+html[data-theme="dark"] .bg-cream-soft { background-color: #211e1a !important; }
+html[data-theme="dark"] .text-ink, html[data-theme="dark"] .text-black { color: #f0ebe3 !important; }
+html[data-theme="dark"] .text-muted-dark { color: #c9c0b3 !important; }
+html[data-theme="dark"] .text-muted, html[data-theme="dark"] .text-muted-light { color: #b4aa9d !important; }
+html[data-theme="dark"] .border-line, html[data-theme="dark"] .border-black\/5 { border-color: #3a3631 !important; }
+html[data-theme="dark"] .field { background-color: #1b1917 !important; color: #f0ebe3 !important; border-color: #3a3631 !important; }
+html[data-theme="dark"] .btn-outline-gold { background: transparent; }
 
 @keyframes slide-fade {
-  from {
-    opacity: 0;
-    transform: translateX(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
 }
+@keyframes fade-up { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform: translateY(0);} }
 
 @layer utilities {
-  .animate-slide-fade {
-    animation: slide-fade 0.45s ease-out;
-  }
+  .animate-slide-fade { animation: slide-fade 0.45s ease-out; }
+  .animate-fade-up { animation: fade-up 0.45s ease-out both; }
 }
 
 @layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-0;
-  }
+  .container-page { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-0; }
+  .section-title { @apply text-center text-[32px] font-bold text-ink sm:text-[36px] lg:text-[40px]; }
+  .section-subtitle { @apply text-center text-base font-normal text-muted-dark sm:text-lg lg:text-xl; }
+  .btn-gold { @apply inline-flex items-center justify-center bg-gold px-10 py-4 text-base font-semibold uppercase tracking-wide text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a17a26]; }
+  .btn-outline-gold { @apply inline-flex items-center justify-center border border-gold bg-transparent px-10 py-3 text-base font-semibold text-gold transition-all duration-200 hover:bg-gold hover:text-white; }
+  .field { @apply w-full rounded border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted-light focus:border-gold; }
+}
 
-  .section-title {
-    @apply text-center text-[32px] font-bold text-ink sm:text-[36px] lg:text-[40px];
-  }
-
-  .section-subtitle {
-    @apply text-center text-base font-normal text-muted-dark sm:text-lg lg:text-xl;
-  }
-
-  .btn-gold {
-    @apply inline-flex items-center justify-center bg-gold px-10 py-4 text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#a17a26];
-  }
-
-  .btn-outline-gold {
-    @apply inline-flex items-center justify-center border border-gold bg-transparent px-10 py-3 text-base font-semibold text-gold transition-colors hover:bg-gold hover:text-white;
-  }
-
-  .field {
-    @apply w-full rounded border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted-light focus:border-gold;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

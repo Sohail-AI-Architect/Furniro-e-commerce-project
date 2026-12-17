@@ -16,6 +16,7 @@ import { CartSidebar } from "@/components/cart-sidebar";
 import { SearchModal } from "@/components/search-modal";
 import { useCart } from "@/components/cart-provider";
 import { useWishlist } from "@/components/wishlist-provider";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -117,6 +118,7 @@ export function SiteHeader() {
               </span>
             )}
           </button>
+          <ThemeToggle />
           <button
             type="button"
             aria-label="Menu"
@@ -152,4 +154,5 @@ export function SiteHeader() {
     </>
   );
 }
+
 
