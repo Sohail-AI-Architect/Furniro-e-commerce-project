@@ -7,6 +7,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
+![Furniro Live Preview](docs/screenshots/furniro-live-home.png)
+
 Furniro is a full-stack furniture e-commerce application with a polished Next.js storefront, real JWT authentication, and a FastAPI backend for products, newsletter signups, contact inquiries, and order placement.
 
 **Live demo:** https://furniro-e-commerce-project.vercel.app
@@ -22,15 +24,15 @@ Furniro is a full-stack furniture e-commerce application with a polished Next.js
 
 ```mermaid
 flowchart LR
-    U[User Browser] --> FE[Next.js 15 Frontend\nApp Router + React + TypeScript]
-    FE -->|NEXT_PUBLIC_API_BASE_URL| API[FastAPI Backend\nAuth + Storefront API]
-    API --> DB[(SQLite / SQLAlchemy)]
-    API --> AUTH[JWT Auth\nHS256 + Argon2 passwords]
-    FE --> PAGES[Pages\n/, /shop, /product/[slug], /cart,\n/checkout, /signin, /signup, /contact, /blog]
-    API --> ROUTES[API Routes\n/health, /api/auth/*, /api/products,\n/api/newsletter, /api/contact, /api/orders]
-    GH[GitHub Actions CI] --> HY[Repository hygiene]
-    GH --> FECHK[Frontend checks]
-    GH --> BECHK[Backend tests]
+    U["User Browser"] --> FE["Next.js 15 Frontend<br/>App Router + React + TypeScript"]
+    FE -->|"NEXT_PUBLIC_API_BASE_URL"| API["FastAPI Backend<br/>Auth + Storefront API"]
+    API --> DB[("SQLite / SQLAlchemy")]
+    API --> AUTH["JWT Auth<br/>HS256 + Argon2 Passwords"]
+    FE --> PAGES["Storefront Pages<br/>Home · /shop · Product Detail · /cart<br/>/checkout · /signin · /signup · /contact · /blog"]
+    API --> ROUTES["API Routes<br/>/health · /api/auth/* · /api/products<br/>/api/newsletter · /api/contact · /api/orders"]
+    GH["GitHub Actions CI"] --> HY["Repository Hygiene"]
+    GH --> FECHK["Frontend Checks"]
+    GH --> BECHK["Backend Tests"]
 ```
 
 ## Tech Stack
