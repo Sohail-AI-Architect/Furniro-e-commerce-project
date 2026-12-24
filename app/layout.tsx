@@ -1,6 +1,7 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/components/auth-provider";
 import { CartProvider } from "@/components/cart-provider";
 import { ComparisonProvider } from "@/components/comparison-provider";
 import { WishlistProvider } from "@/components/wishlist-provider";
@@ -53,15 +54,17 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider>
-          <CartProvider>
-            <ComparisonProvider>
-              <WishlistProvider>
-                <SiteHeader />
-                <main>{children}</main>
-                <SiteFooter />
-              </WishlistProvider>
-            </ComparisonProvider>
-          </CartProvider>
+          <AuthProvider>
+            <CartProvider>
+              <ComparisonProvider>
+                <WishlistProvider>
+                  <SiteHeader />
+                  <main>{children}</main>
+                  <SiteFooter />
+                </WishlistProvider>
+              </ComparisonProvider>
+            </CartProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

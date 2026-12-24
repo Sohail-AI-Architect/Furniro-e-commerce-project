@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { PageBanner } from "@/components/page-banner";
 import { Features } from "@/components/features";
 import { ProductComparison } from "@/components/product-comparison";

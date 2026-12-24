@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useTheme } from "./theme-provider";
 
 /** Accessible theme toggle for storefront header. */

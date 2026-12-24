@@ -1,4 +1,4 @@
-﻿node_modules
+node_modules
 .next
 out
 .env
@@ -13,3 +13,25 @@ next-env.d.ts
 opencode.jsonc
 *.jsonc
 .DS_Store
+
+# Python / backend
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+backend/.env
+*.db
+*.sqlite
+*.sqlite3
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+Thumbs.db
+*.log

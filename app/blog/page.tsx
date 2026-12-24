@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/page-banner";
 import { Features } from "@/components/features";

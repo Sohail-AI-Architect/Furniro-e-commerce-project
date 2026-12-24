@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { ProductBreadcrumb } from "@/components/product-breadcrumb";
 import { ProductDetail } from "@/components/product-detail";
 import { AutoOpenCart } from "@/components/auto-open-cart";

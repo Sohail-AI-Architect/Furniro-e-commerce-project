@@ -1,4 +1,4 @@
-﻿import fs from "node:fs/promises";
+import fs from "node:fs/promises";
 import path from "node:path";
 
 const FILE_KEY = "pwCu6ZedksePduXD086i3w";

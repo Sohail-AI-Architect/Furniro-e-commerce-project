@@ -7,21 +7,42 @@ import { useEffect, useState } from "react";
 import { PageBanner } from "@/components/page-banner";
 import { Features } from "@/components/features";
 import { useCart, type CartItem } from "@/components/cart-provider";
+import { useAuth } from "@/components/auth-provider";
+import { ApiError, apiFetch } from "@/lib/api";
 import { formatPrice } from "@/lib/products";
 
-const bannerImage =
-  "/images/banner-clean.jpg";
+const bannerImage = "/images/banner-clean.jpg";
 
 const countries = ["Sri Lanka", "United States", "United Kingdom", "Indonesia", "India"];
 const provinces = ["Western Province", "Central Province", "Eastern Province", "Northern Province"];
 
+type OrderItemPublic = {
+  product_id: string;
+  product_name: string;
+  unit_price: number;
+  quantity: number;
+  line_total: number;
+};
+
+type OrderPublic = {
+  id: number;
+  status: string;
+  total_amount: number;
+  currency: string;
+  items: OrderItemPublic[];
+};
+
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, subtotal, clearCart } = useCart();
+  const { user, token } = useAuth();
   const safeItems = Array.isArray(items) ? items.filter((item) => Boolean(item?.product)) : [];
   const safeSubtotal = Number.isFinite(subtotal) ? subtotal : 0;
-  const [payment, setPayment] = useState("bank");
+  const [payment, setPayment] = useState<"bank" | "cod">("bank");
   const [placed, setPlaced] = useState(false);
+  const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [orderId, setOrderId] = useState<number | null>(null);
   const [confirmation, setConfirmation] = useState<{
     items: CartItem[];
     subtotal: number;
@@ -32,21 +53,66 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     if (!placed) return;
-    const timer = window.setTimeout(() => router.push("/"), 2000);
+    const timer = window.setTimeout(() => router.push("/"), 3000);
     return () => window.clearTimeout(timer);
   }, [placed, router]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (placed) return;
-    const orderedItems = safeItems.map((item) => ({ ...item }));
-    const orderedSubtotal = orderedItems.reduce(
-      (total, item) => total + item.product.price * item.quantity,
-      0,
-    );
-    setConfirmation({ items: orderedItems, subtotal: orderedSubtotal });
-    setPlaced(true);
-    clearCart();
+    if (placed || placing) return;
+    setError(null);
+
+    if (safeItems.length === 0) {
+      setError("Your cart is empty. Add products before placing an order.");
+      return;
+    }
+
+    const form = event.currentTarget;
+    const fd = new FormData(form);
+    const get = (key: string) => String(fd.get(key) || "").trim();
+
+    const payload = {
+      items: safeItems.map((item) => ({
+        product_id: item.product.slug || item.product.id,
+        quantity: item.quantity,
+      })),
+      customer: {
+        first_name: get("firstName"),
+        last_name: get("lastName"),
+        company_name: get("company"),
+        country: get("country"),
+        street_address: get("street"),
+        city: get("city"),
+        province: get("province"),
+        zip_code: get("zip"),
+        phone: get("phone"),
+        email: get("email"),
+        additional_info: get("additional"),
+      },
+      payment_method: payment,
+    };
+
+    setPlacing(true);
+    try {
+      const order = await apiFetch<OrderPublic>("/api/orders", {
+        method: "POST",
+        body: JSON.stringify(payload),
+        token,
+      });
+      const orderedItems = safeItems.map((item) => ({ ...item }));
+      setConfirmation({ items: orderedItems, subtotal: order.total_amount });
+      setOrderId(order.id);
+      setPlaced(true);
+      clearCart();
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.detail);
+      } else {
+        setError("Something went wrong while placing your order. Please try again.");
+      }
+    } finally {
+      setPlacing(false);
+    }
   };
 
   return (
@@ -65,8 +131,8 @@ export default function CheckoutPage() {
             </h2>
 
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              <Field label="First Name" name="firstName" required />
-              <Field label="Last Name" name="lastName" required />
+              <Field label="First Name" name="firstName" required defaultValue={user?.full_name?.split(" ")[0] || ""} />
+              <Field label="Last Name" name="lastName" required defaultValue={user?.full_name?.split(" ").slice(1).join(" ") || ""} />
               <div className="sm:col-span-2">
                 <Field label="Company Name (Optional)" name="company" />
               </div>
@@ -89,7 +155,7 @@ export default function CheckoutPage() {
                 <Field label="Phone" name="phone" type="tel" required />
               </div>
               <div className="sm:col-span-2">
-                <Field label="Email address" name="email" type="email" required />
+                <Field label="Email address" name="email" type="email" required defaultValue={user?.email || ""} />
               </div>
               <div className="sm:col-span-2">
                 <label className="block">
@@ -188,18 +254,24 @@ export default function CheckoutPage() {
               described in our privacy policy.
             </p>
 
+            {error ? (
+              <div role="alert" className="mt-6 rounded-[10px] border border-sale/20 bg-sale/5 px-4 py-3 text-sm text-sale">
+                {error}
+              </div>
+            ) : null}
+
             <button
               type="submit"
               form="checkout-form"
-              disabled={placed}
+              disabled={placed || placing || safeItems.length === 0}
               className="mx-auto mt-8 block w-full max-w-[318px] rounded-[15px] border border-black py-4 text-xl text-black transition-colors hover:bg-gold hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Place order
+              {placing ? "Placing order..." : placed ? "Order placed" : "Place order"}
             </button>
 
             {placed && (
               <p className="mt-4 rounded bg-new/10 px-4 py-3 text-center text-sm text-new">
-                Thank you! Your order has been placed.
+                Thank you! Your order{orderId ? ` #${orderId}` : ""} has been placed successfully.
               </p>
             )}
           </aside>
@@ -216,11 +288,13 @@ function Field({
   name,
   type = "text",
   required,
+  defaultValue,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
+  defaultValue?: string;
 }) {
   return (
     <label className="block">
@@ -229,6 +303,7 @@ function Field({
         type={type}
         name={name}
         required={required}
+        defaultValue={defaultValue}
         className="field rounded-[10px]"
       />
     </label>
@@ -259,4 +334,3 @@ function Select({
     </label>
   );
 }
-
