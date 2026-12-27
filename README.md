@@ -14,6 +14,12 @@
 
 Furniro is a production-minded furniture e-commerce platform that combines a polished Next.js 15 storefront with a real FastAPI backend, JWT authentication, persistent SQLite records, and automated 3-job CI verification. It is designed to showcase a complete shopping experience — from discovering products and managing a cart to creating an account, signing in, and placing orders — with clean architecture and zero committed secrets.
 
+## Try the demo
+
+Browse the catalog and compare product details with the cart. The API reference explains how the interface connects to the backend. Use sample information only.
+
+[Open the demo](https://furniro-e-commerce-project.vercel.app) · [Inspect CI runs](https://github.com/Sohail-AI-Architect/Furniro-e-commerce-project/actions)
+
 ## Live Screenshots Gallery
 
 | Storefront | Account |
@@ -84,6 +90,26 @@ flowchart LR
 | `POST` | `/api/newsletter` | Public | Subscribe an email address (idempotent) |
 | `POST` | `/api/contact` | Public | Persist a contact inquiry and return its reference id |
 | `POST` | `/api/orders` | Optional Bearer | Place an order with server-side totals; links to the user when a valid token is present |
+
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [.env.example](.env.example) | `NEXT_PUBLIC_API_BASE_URL` | |
+| [.env.example](.env.example) | `NEXT_PUBLIC_SITE_URL` | |
+| [backend/.env.example](backend/.env.example) | `APP_ENV` | |
+| [backend/.env.example](backend/.env.example) | `APP_NAME` | |
+| [backend/.env.example](backend/.env.example) | `JWT_SECRET_KEY` | |
+| [backend/.env.example](backend/.env.example) | `JWT_ALGORITHM` | |
+| [backend/.env.example](backend/.env.example) | `ACCESS_TOKEN_EXPIRE_MINUTES` | |
+| [backend/.env.example](backend/.env.example) | `DATABASE_URL` | |
+| [backend/.env.example](backend/.env.example) | `CORS_ORIGINS` | |
+| [backend/.env.example](backend/.env.example) | `SEED_DEMO_DATA` | |
+
+</details>
 
 ## Environment Variables
 
